@@ -326,7 +326,7 @@ PlasmoidItem {
 
             var lines = stdout.trim().split("\n")
             for (var i = 0; i < lines.length; i++) {
-                if (lines[i].indexOf("Mem:") !== -1) {
+                if (lines[i].indexOf("Mem") === 0) {
                     var p = lines[i].split(/\s+/)
                     var total = parseFloat(p[1])
                     var used = parseFloat(p[2])

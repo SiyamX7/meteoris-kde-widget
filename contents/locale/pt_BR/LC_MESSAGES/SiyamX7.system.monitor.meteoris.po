@@ -1,0 +1,143 @@
+# Portuguese (Brazil) translation for Meteoris KDE Widget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: meteoris-kde-widget\n"
+"Report-Msgid-Bugs-To: https://github.com/SiyamX7/meteoris-kde-widget/issues\n"
+"POT-Creation-Date: 2026-07-22 00:00+0000\n"
+"PO-Revision-Date: 2026-07-22 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# General settings
+msgid "General"
+msgstr "Geral"
+
+msgid "Show:"
+msgstr "Mostrar:"
+
+msgid "Theme:"
+msgstr "Tema:"
+
+msgid "Panel Layout:"
+msgstr "Layout do painel:"
+
+msgid "Reset"
+msgstr "Restaurar"
+
+msgid "Reset All Settings to Default"
+msgstr "Restaurar todas as configurações padrão"
+
+msgid "Quick Presets"
+msgstr "Pré-definições rápidas"
+
+# Modules
+msgid "Net Speed"
+msgstr "Velocidade da rede"
+
+msgid "RAM"
+msgstr "RAM"
+
+msgid "CPU"
+msgstr "CPU"
+
+msgid "CPU Temperature"
+msgstr "Temperatura da CPU"
+
+msgid "GPU Temperature"
+msgstr "Temperatura da GPU"
+
+msgid "GPU Memory Usage"
+msgstr "Uso de memória da GPU"
+
+msgid "Battery"
+msgstr "Bateria"
+
+# Show toggles
+msgid "Show Net Speed"
+msgstr "Mostrar velocidade da rede"
+
+msgid "Show RAM"
+msgstr "Mostrar RAM"
+
+msgid "Show CPU"
+msgstr "Mostrar CPU"
+
+msgid "Show CPU Temp"
+msgstr "Mostrar temperatura da CPU"
+
+msgid "Show GPU Temp"
+msgstr "Mostrar temperatura da GPU"
+
+msgid "Show GPU Memory"
+msgstr "Mostrar memória da GPU"
+
+msgid "Show Battery %"
+msgstr "Mostrar bateria %"
+
+# Colors & Fonts
+msgid "Download Color:"
+msgstr "Cor de download:"
+
+msgid "Upload Color:"
+msgstr "Cor de upload:"
+
+msgid "Font:"
+msgstr "Fonte:"
+
+msgid "Font Color:"
+msgstr "Cor da fonte:"
+
+msgid "Logo:"
+msgstr "Logo:"
+
+msgid "Logo Color:"
+msgstr "Cor do logo:"
+
+msgid "Choose Color"
+msgstr "Escolher cor"
+
+# Layout
+msgid "Side-by-side download/upload"
+msgstr "Download/upload lado a lado"
+
+# GPU
+msgid "GPU Type:"
+msgstr "Tipo de GPU:"
+
+# Refresh
+msgid "Refresh:"
+msgstr "Atualização:"
+
+# Separator
+msgid "Separator Spacing:"
+msgstr "Espaçamento do separador:"
+
+# Action
+msgid "Action:"
+msgstr "Ação:"
+
+# Tip
+msgid "Tip:"
+msgstr "Dica:"
+
+# Tooltip
+msgid ""
+"Use Nerd Font glyphs for logos.\n"
+"Recommended: JetBrainsMono Nerd Font.\n"
+"\n"
+"GPU: Select your GPU type for correct temp/memory reading.\n"
+"NVIDIA requires nvidia-smi.\n"
+"AMD/Intel uses sysfs sensors."
+msgstr ""
+"Use glifos Nerd Font para logos.\n"
+"Recomendado: JetBrainsMono Nerd Font.\n"
+"\n"
+"GPU: Selecione o tipo de GPU para leitura correta de temperatura/memória.\n"
+"NVIDIA requer nvidia-smi.\n"
+"AMD/Intel usa sensores sysfs."
