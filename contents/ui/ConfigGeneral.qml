@@ -70,6 +70,7 @@ ScrollView {
     property alias cfg_batteryFontFamily: batteryFontField.text
     property alias cfg_batteryFontColor: batteryFontColorField.text
     property alias cfg_batterySeparate: batterySeparateCheck.checked
+    property alias cfg_batteryInline: batteryInlineCheck.checked
 
     property var activeColorField: null
 
@@ -713,6 +714,12 @@ ScrollView {
             id: batterySeparateCheck
             Kirigami.FormData.label: i18n("Display:")
             text: i18n("Show each battery separately")
+        }
+
+        CheckBox {
+            id: batteryInlineCheck
+            Kirigami.FormData.label: i18n("Layout:")
+            text: i18n("Side-by-side batteries")
         }
 
         RowLayout {

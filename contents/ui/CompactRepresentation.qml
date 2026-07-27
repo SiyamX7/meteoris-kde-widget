@@ -26,6 +26,7 @@ MouseArea {
     property bool batteryAvailable: false
     property var batteryList: []
     property bool batterySeparate: false
+    property bool batteryInline: false
 
     // Hover popup extra data
     property double trafficTodayDown: 0
@@ -396,7 +397,7 @@ MouseArea {
         }
 
         // ─── Battery ───
-        
+
         // -> Combined Battery Display
         RowLayout {
             spacing: 5
@@ -415,10 +416,10 @@ MouseArea {
             }
         }
 
-        // -> Separate Battery Display
+        // -> Separate Battery Display (inline)
         RowLayout {
             spacing: 8
-            visible: compact.showBattery && compact.batteryAvailable && compact.batterySeparate
+            visible: compact.showBattery && compact.batteryAvailable && compact.batterySeparate && compact.batteryInline
 
             Repeater {
                 model: compact.batteryList
@@ -438,6 +439,32 @@ MouseArea {
                 }
             }
         }
+
+        // -> Separate Battery Display (not inline)
+        
+        ColumnLayout {
+            spacing: -1
+            visible: compact.showBattery && compact.batteryAvailable && compact.batterySeparate && !compact.batteryInline
+            Repeater {
+                model: compact.batteryList
+                delegate: RowLayout {
+                    spacing: 3
+                    Text {
+                        text: compact.batteryIcon
+                        font.family: compact.safeFont(compact.batteryFontFamily)
+                        font.pixelSize: 7; color: compact.batteryIconColor
+                    }
+                    Text {
+                        text: modelData.percent.toFixed(0) + "%"
+                        font.family: compact.safeFont(compact.batteryFontFamily)
+                        font.pixelSize: 9; font.bold: true; color: compact.batteryFontColor
+                        Layout.minimumWidth: 32
+                    }
+                }
+            }
+
+        }
+
 
 
     }

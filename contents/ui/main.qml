@@ -27,6 +27,7 @@ PlasmoidItem {
     property bool batteryAvailable: false
     property var batteryList: []
     property bool batterySeparate: Plasmoid.configuration.batterySeparate
+    property bool batteryInline: Plasmoid.configuration.batteryInline
 
     // Separator spacing config
     property int separatorSpacing: Plasmoid.configuration.separatorSpacing
@@ -151,6 +152,7 @@ PlasmoidItem {
         batteryAvailable: root.batteryAvailable
         batteryList: root.batteryList
         batterySeparate: root.batterySeparate
+        batteryInline: root.batteryInline
 
         separatorSpacing: root.separatorSpacing
 
