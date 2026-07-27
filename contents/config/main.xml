@@ -133,6 +133,9 @@
         <entry name="showBattery" type="Bool">
             <default>false</default>
         </entry>
+        <entry name="batterySeparate" type="Bool">
+            <default>false</default>
+        </entry>
         <entry name="batteryIcon" type="String">
             <default>󰁹</default>
         </entry>

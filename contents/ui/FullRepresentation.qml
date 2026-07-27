@@ -21,6 +21,8 @@ Item {
     property double batteryPercent: 0
     property string batteryStatus: "Unknown"
     property bool batteryAvailable: false
+    property var batteryList: []
+    property bool batterySeparate: false
 
     property bool showNet: true
     property bool showCpu: true
