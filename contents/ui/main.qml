@@ -714,7 +714,32 @@ PlasmoidItem {
 
             // Battery
             if (root.showBattery) {
-                batterySource.connectSource("cat /sys/class/power_supply/BAT0/capacity /sys/class/power_supply/BAT0/status 2>/dev/null || cat /sys/class/power_supply/BAT1/capacity /sys/class/power_supply/BAT1/status 2>/dev/null")
+                batterySource.connectSource(`bash -c '
+                now=0; full=0; charging=0; discharging=0; full_cnt=0; bat_cnt=0
+                for d in /sys/class/power_supply/BAT*; do
+                [ -d "$d" ] || continue
+                bat_cnt=$((bat_cnt+1))
+                if [ -f "$d/energy_now" ] && [ -f "$d/energy_full" ]; then
+                now=$((now + $(cat "$d/energy_now")))
+                full=$((full + $(cat "$d/energy_full")))
+                elif [ -f "$d/charge_now" ] && [ -f "$d/charge_full" ]; then
+                now=$((now + $(cat "$d/charge_now")))
+                full=$((full + $(cat "$d/charge_full")))
+                fi
+                s=$(cat "$d/status" 2>/dev/null)
+                [ "$s" = "Charging" ] && charging=1
+                [ "$s" = "Discharging" ] && discharging=1
+                [ "$s" = "Full" ] && full_cnt=$((full_cnt+1))
+                done
+                if [ "$bat_cnt" -gt 0 ]; then
+                if [ "$full" -gt 0 ]; then echo $((now*100/full)); else echo 0; fi
+                if [ "$charging" -eq 1 ]; then echo Charging
+                elif [ "$discharging" -eq 1 ]; then echo Discharging
+                elif [ "$full_cnt" -eq "$bat_cnt" ]; then echo Full
+                else echo Unknown
+                fi
+                fi
+                '`)
             }
         }
     }
