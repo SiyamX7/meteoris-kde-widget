@@ -69,6 +69,7 @@ ScrollView {
     property alias cfg_batteryIconColor: batteryIconColorField.text
     property alias cfg_batteryFontFamily: batteryFontField.text
     property alias cfg_batteryFontColor: batteryFontColorField.text
+    property alias cfg_batterySeparate: batterySeparateCheck.checked
 
     property var activeColorField: null
 
@@ -708,6 +709,12 @@ ScrollView {
             text: i18n("Show Battery %")
         }
 
+        CheckBox {
+            id: batterySeparateCheck
+            Kirigami.FormData.label: i18n("Display:")
+            text: i18n("Show each battery separately")
+        }
+
         RowLayout {
             Kirigami.FormData.label: i18n("Logo:")
             spacing: 10
@@ -847,6 +854,7 @@ ScrollView {
                 batteryIconColorField.text = "#a6e3a1"
                 batteryFontField.text = "JetBrainsMono Nerd Font"
                 batteryFontColorField.text = "#f9e2af"
+                batterySeparateCheck.checked = false
             }
         }
 

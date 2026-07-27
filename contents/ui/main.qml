@@ -25,6 +25,8 @@ PlasmoidItem {
     property double batteryPercent: 0.0
     property string batteryStatus: "Unknown"
     property bool batteryAvailable: false
+    property var batteryList: []
+    property bool batterySeparate: Plasmoid.configuration.batterySeparate
 
     // Separator spacing config
     property int separatorSpacing: Plasmoid.configuration.separatorSpacing
@@ -147,6 +149,8 @@ PlasmoidItem {
         batteryPercent: root.batteryPercent
         batteryStatus: root.batteryStatus
         batteryAvailable: root.batteryAvailable
+        batteryList: root.batteryList
+        batterySeparate: root.batterySeparate
 
         separatorSpacing: root.separatorSpacing
 
@@ -220,6 +224,8 @@ PlasmoidItem {
         batteryPercent: root.batteryPercent
         batteryStatus: root.batteryStatus
         batteryAvailable: root.batteryAvailable
+        batteryList: root.batteryList
+        batterySeparate: root.batterySeparate
 
         showNet: root.showNet
         showCpu: root.showCpu
@@ -529,36 +535,34 @@ PlasmoidItem {
 
         onNewData: function(source, data) {
             var stdout = data["stdout"]
-            if (!stdout) {
+            if (!stdout || stdout.trim() === "") {
                 root.batteryAvailable = false
+                root.batteryList = []
                 disconnectSource(source)
                 return
             }
 
             var lines = stdout.trim().split("\n")
-            if (lines.length >= 2) {
-                var cap = parseFloat(lines[0])
-                var status = lines[1].trim()
+            var items = []
+            var aggregateFound = false
 
-                if (!isNaN(cap)) {
-                    root.batteryPercent = cap
-                    root.batteryStatus = status
-                    root.batteryAvailable = true
-                } else {
-                    root.batteryAvailable = false
+            for (var i = 0; i < lines.length; i++) {
+                var parts = lines[i].split(":")
+                if (parts[0] === "BAT" && parts.length >= 4) {
+                    items.push({
+                        name: parts[1],
+                        percent: parseFloat(parts[2]),
+                        status: parts[3]
+                    })
+                } else if (parts[0] === "AGG" && parts.length >= 3) {
+                    root.batteryPercent = parseFloat(parts[1])
+                    root.batteryStatus = parts[2]
+                    aggregateFound = true
                 }
-            } else if (lines.length === 1) {
-                var cap2 = parseFloat(lines[0])
-                if (!isNaN(cap2)) {
-                    root.batteryPercent = cap2
-                    root.batteryStatus = "Unknown"
-                    root.batteryAvailable = true
-                } else {
-                    root.batteryAvailable = false
-                }
-            } else {
-                root.batteryAvailable = false
             }
+
+            root.batteryList = items.slice()
+            root.batteryAvailable = aggregateFound && items.length > 0
             disconnectSource(source)
         }
     }
@@ -712,34 +716,13 @@ PlasmoidItem {
                 }
             }
 
+            var dynamicUrl = Qt.resolvedUrl(".").toString() + "battery.sh"
+        
+            var rawSystemPath = dynamicUrl.replace(/^file:\/\//, "").replace(/^qrc:\/\//, "")
+
             // Battery
-            if (root.showBattery) {
-                batterySource.connectSource(`bash -c '
-                now=0; full=0; charging=0; discharging=0; full_cnt=0; bat_cnt=0
-                for d in /sys/class/power_supply/BAT*; do
-                [ -d "$d" ] || continue
-                bat_cnt=$((bat_cnt+1))
-                if [ -f "$d/energy_now" ] && [ -f "$d/energy_full" ]; then
-                now=$((now + $(cat "$d/energy_now")))
-                full=$((full + $(cat "$d/energy_full")))
-                elif [ -f "$d/charge_now" ] && [ -f "$d/charge_full" ]; then
-                now=$((now + $(cat "$d/charge_now")))
-                full=$((full + $(cat "$d/charge_full")))
-                fi
-                s=$(cat "$d/status" 2>/dev/null)
-                [ "$s" = "Charging" ] && charging=1
-                [ "$s" = "Discharging" ] && discharging=1
-                [ "$s" = "Full" ] && full_cnt=$((full_cnt+1))
-                done
-                if [ "$bat_cnt" -gt 0 ]; then
-                if [ "$full" -gt 0 ]; then echo $((now*100/full)); else echo 0; fi
-                if [ "$charging" -eq 1 ]; then echo Charging
-                elif [ "$discharging" -eq 1 ]; then echo Discharging
-                elif [ "$full_cnt" -eq "$bat_cnt" ]; then echo Full
-                else echo Unknown
-                fi
-                fi
-                '`)
+            if (true) {
+                batterySource.connectSource("bash " + rawSystemPath) 
             }
         }
     }

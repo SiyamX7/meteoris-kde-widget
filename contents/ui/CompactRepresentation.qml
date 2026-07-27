@@ -24,6 +24,8 @@ MouseArea {
     property double batteryPercent: 0
     property string batteryStatus: "Unknown"
     property bool batteryAvailable: false
+    property var batteryList: []
+    property bool batterySeparate: false
 
     // Hover popup extra data
     property double trafficTodayDown: 0
@@ -394,16 +396,17 @@ MouseArea {
         }
 
         // ─── Battery ───
+        
+        // -> Combined Battery Display
         RowLayout {
             spacing: 5
-            visible: compact.showBattery && compact.batteryAvailable
+            visible: compact.showBattery && compact.batteryAvailable && !compact.batterySeparate
 
             Text {
                 text: compact.batteryIcon
                 font.family: compact.safeFont(compact.batteryFontFamily)
                 font.pixelSize: 14; color: compact.batteryIconColor
             }
-
             Text {
                 text: compact.batteryPercent.toFixed(0) + "%"
                 font.family: compact.safeFont(compact.batteryFontFamily)
@@ -411,6 +414,32 @@ MouseArea {
                 Layout.minimumWidth: 32
             }
         }
+
+        // -> Separate Battery Display
+        RowLayout {
+            spacing: 8
+            visible: compact.showBattery && compact.batteryAvailable && compact.batterySeparate
+
+            Repeater {
+                model: compact.batteryList
+                delegate: RowLayout {
+                    spacing: 5
+                    Text {
+                        text: compact.batteryIcon
+                        font.family: compact.safeFont(compact.batteryFontFamily)
+                        font.pixelSize: 14; color: compact.batteryIconColor
+                    }
+                    Text {
+                        text: modelData.percent.toFixed(0) + "%"
+                        font.family: compact.safeFont(compact.batteryFontFamily)
+                        font.pixelSize: 11; font.bold: true; color: compact.batteryFontColor
+                        Layout.minimumWidth: 32
+                    }
+                }
+            }
+        }
+
+
     }
 
     // ─── Hover Tooltip (KDE native Dialog) ───
